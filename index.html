@@ -220,42 +220,72 @@ function start(){
 function host(){
   const saved=LS.get('hdpS2');S=saved?.room===me.room?saved.S:newGame();
   S.players.forEach(p=>p.on=p.token===me.token);
-  peer=new Peer(pid());
-  peer.on('open',()=>{status('');act(me.token,{t:'join',name:me.name,emoji:me.emoji})});
-  peer.on('connection',c=>{
-    let tk;
-    c.on('data',m=>{
-      if(m.t==='join'&&typeof m.token==='string'&&m.token!==me.token){tk=m.token;c.seen=Date.now();conns.set(tk,c);act(tk,m)}
-      else if(tk&&conns.get(tk)===c){c.seen=Date.now();if(m.t==='ping'){c.send({t:'pong'});setOn(tk,true)}else act(tk,m)}
+  // Destruir peer anterior para liberar el ID
+  if(peer&&!peer.destroyed){try{peer.destroy()}catch{}}
+  let retry=0;
+  const boot=()=>{
+    peer=new Peer(pid(),{debug:0});
+    peer.on('open',()=>{status('');retry=0;act(me.token,{t:'join',name:me.name,emoji:me.emoji})});
+    peer.on('connection',c=>{
+      let tk;
+      c.on('data',m=>{
+        if(m.t==='join'&&typeof m.token==='string'&&m.token!==me.token){tk=m.token;c.seen=Date.now();conns.set(tk,c);act(tk,m)}
+        else if(tk&&conns.get(tk)===c){c.seen=Date.now();if(m.t==='ping'){c.send({t:'pong'});setOn(tk,true)}else act(tk,m)}
+      });
+      c.on('close',()=>{if(conns.get(tk)===c)setOn(tk,false)});
     });
-    c.on('close',()=>{if(conns.get(tk)===c)setOn(tk,false)});
-  });
-  peer.on('disconnected',()=>{status('Sala en pausa. Reconectando…');setTimeout(()=>!peer.destroyed&&peer.reconnect(),2000)});
-  peer.on('error',e=>{
-    if(e.type==='unavailable-id'){status('Recuperando la sala, espera unos segundos…');setTimeout(start,4000)}
-    else status('Error de conexión ('+e.type+'). Reintentando…');
-  });
+    peer.on('disconnected',()=>{status('Sala en pausa. Reconectando…');setTimeout(()=>!peer.destroyed&&peer.reconnect(),1000)});
+    peer.on('error',e=>{
+      if(e.type==='unavailable-id'){
+        status('Recuperando la sala…');
+        retry++;
+        try{peer.destroy()}catch{}
+        setTimeout(boot, Math.min(500*retry, 3000));
+      } else {
+        status('Error de conexión ('+e.type+'). Reintentando…');
+        setTimeout(boot, 2000);
+      }
+    });
+  };
+  boot();
   timer=setInterval(()=>{
-    if(peer.open)status('');
+    if(peer?.open)status('');
     for(const[tk,c]of conns)if(Date.now()-c.seen>15000)setOn(tk,false);
   },5000);
 }
 function guest(){
+  let retry=0;
   const dial=()=>{
-    lastMsg=Date.now();conn?.close();
-    if(peer.disconnected){peer.reconnect();return}
-    if(!peer.open)return;
+    lastMsg=Date.now();
+    if(conn&&conn.open){try{conn.close()}catch{}}
+    if(peer?.disconnected){peer.reconnect();return}
+    if(!peer?.open)return;
     const c=conn=peer.connect(pid(),{reliable:true});
-    c.on('open',()=>c.send({t:'join',token:me.token,name:me.name,emoji:me.emoji}));
+    c.on('open',()=>{retry=0;c.send({t:'join',token:me.token,name:me.name,emoji:me.emoji})});
     c.on('data',m=>{lastMsg=Date.now();status('');if(m.t==='view')show(m.v)});
+    c.on('close',()=>{status('Conexión perdida. Reconectando…')});
+    c.on('error',()=>{});
   };
-  peer=new Peer();
-  peer.on('open',dial);
-  peer.on('error',e=>status(e.type==='peer-unavailable'?'El anfitrión no está. Partida en pausa, reintentando…':'Error de conexión. Reintentando…'));
+  if(peer&&!peer.destroyed){try{peer.destroy()}catch{}}
+  peer=new Peer({debug:0});
+  peer.on('open',()=>{retry=0;dial()});
+  peer.on('error',e=>{
+    if(e.type==='peer-unavailable'){
+      retry++;
+      status('El anfitrión aún no está listo. Reintentando…');
+      setTimeout(dial, Math.min(800*retry, 4000));
+    } else {
+      status('Error de conexión. Reintentando…');
+      setTimeout(()=>{if(!peer.destroyed)dial()}, 2000);
+    }
+  });
   timer=setInterval(()=>{
-    if(Date.now()-lastMsg>12000){status('Sin respuesta del anfitrión. Reconectando…');peer.destroyed?start():dial()}
-    else if(conn?.open)conn.send({t:'ping'});
-  },4000);
+    if(Date.now()-lastMsg>10000){
+      status('Sin respuesta del anfitrión. Reconectando…');
+      retry++;
+      if(peer?.destroyed){start()}else{dial()}
+    } else if(conn?.open){conn.send({t:'ping'})}
+  },3000);
 }
 const send=m=>isHost()?act(me.token,m):conn?.open?conn.send(m):status('Sin conexión, espera a reconectar.');
 
