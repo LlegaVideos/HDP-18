@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HDP Versión Llega</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121414;--card:#f2efe6;--ink:#161616;--tx:#eeebe2;--g:#22c55e;--am:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/6px 6px;color:var(--tx);font:20px 'Patrick Hand',cursive}
+main{max-width:620px;margin:auto;padding:64px 14px 30px;text-align:center}
+h1,h2,.mk{font-family:'Permanent Marker',cursive;font-weight:400}
+h1{font-size:clamp(44px,14vw,84px);line-height:1;transform:rotate(-3deg);margin:12vh 0 40px}
+button,input{font:600 16px system-ui,sans-serif;padding:12px 18px;border-radius:8px;border:2px solid var(--tx);background:none;color:var(--tx);margin:5px;max-width:100%}
+button{cursor:pointer;transition:.2s}
+button:disabled{opacity:.35}
+.pri{background:var(--g);border-color:var(--g);color:#06210f}
+.sug{border-color:var(--am);box-shadow:0 0 14px var(--am)}
+.card{display:block;width:100%;text-align:left;position:relative;background:var(--card);color:var(--ink);font:21px 'Patrick Hand',cursive;border:4px solid var(--card);padding:14px 40px 14px 14px;margin:8px 0;border-radius:10px;transition:.25s}
+.q{background:#000;color:#fff;border:2px solid #fff;font:24px 'Permanent Marker',cursive}
+.sel{border-color:var(--g);transform:translateY(-6px);box-shadow:0 8px 0 #22c55e55}
+.card b{position:absolute;right:12px;top:10px;color:#15803d}
+.new{animation:deal .45s both}
+.out{transform:translateY(-60vh) rotate(8deg);opacity:0}
+@keyframes deal{from{transform:translateY(60px) rotate(-6deg);opacity:0}}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;background:#121414ee;z-index:2}
+#bar button{padding:8px 10px;margin:6px}
+#st{color:var(--am);min-height:24px}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+td{padding:6px;border-bottom:1px dashed #555;text-align:left}
+td+td{text-align:right}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+dialog{background:#1c1f1f;color:var(--tx);border:2px solid var(--tx);border-radius:12px;max-width:min(92vw,480px)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"><button id="bHome">Volver al inicio</button><button id="bMute">🔊 Sonido</button></div>
+<main>
+<div id="st" role="status"></div>
+<section id="home">
+<h1>HDP<br>VERSIÓN LLEGA</h1>
+<button id="bGo" class="pri">COMIENZA EL JUEGO</button>
+<div style="margin-top:18vh"><button id="bHow">CÓMO SE JUEGA</button><button id="bReset">RESET</button></div>
+</section>
+<section id="join" hidden>
+<h2>¿Quién eres?</h2>
+<input id="nm" maxlength="16" placeholder="Tu nombre"><br>
+<input id="code" maxlength="5" placeholder="Código (vacío = crear sala)"><br>
+<button id="bEnter" class="pri">Entrar</button>
+</section>
+<section id="game" hidden></section>
+</main>
+<canvas id="fx"></canvas>
+<dialog id="how">
+<h2>Cómo se juega</h2>
+<p>Cada jugador tiene 5 cartas. Por turnos, uno es el <b>Máster</b>: saca la pregunta y la lee.</p>
+<p>Los demás envían 1 o 2 cartas (según los huecos). El Máster elige la mejor sin saber de quién es. El autor gana 1 punto.</p>
+<p>No hay final: se juega hasta que os canséis.</p>
+<form method="dialog"><button>Entendido</button></form>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+(()=>{
+'use strict';
+// Amplía las listas separando cada carta con |
+const A=`Un polvo de treinta segundos|Una raya de colacao en el baño|Mi jefe, ese pedazo de cabrón|Un cadáver en el maletero|Un porro del tamaño de un brazo|Un consolador con bluetooth|Una mamada en un peaje|Un gilipollas con megáfono|Las pelotas sudadas de un ciclista|Una orgía en una casa rural
+Un asesino en serie muy educado|Unas setas que no eran para el risotto|Un culo peludo en primer plano|Envenenar al presidente de la comunidad|Un condón caducado|La cocaína del notario|Un striptease con lumbago|Tirarse un pedo durante el sexo|Un camello que acepta Bizum|Descuartizar un jamón como coartada
+Unas bragas comestibles sabor chorizo|Un látigo de oferta|Mi ex enterrada en deudas y en el jardín|Un borracho meando en un cajero|La viagra del abuelo|Un orgasmo fingido con ovación|Un sicario en prácticas|Una paja en el coche de empresa|Un imbécil integral con dos másteres|Un tripi en la junta de vecinos
+Una sex tape grabada en vertical|Los pezones de un señor de Cuenca|Una resaca con antecedentes|Un juguete anal perdido para siempre|Matar al que pone el altavoz en la playa|Un brownie con sorpresa verde|Una foto polla sin contexto|Un trío con la pizza fría|La madre que te parió|Un burdel con menú del día
+Una pala y ningún testigo|Un subidón de éxtasis en misa|Un fetiche con las axilas|Un cuñado atado y amordazado|Las ladillas de un sultán|Un gatillazo en el aniversario|Una muñeca hinchable con hipoteca|Un narco que colecciona tuppers|Follar encima de la lavadora|Un payaso soltando tacos
+Un capullo que aparca en dos plazas|Un masaje con propina sospechosa|Un testículo más bajo que el otro|Una viuda sospechosamente contenta|Vender un riñón por unas entradas
+Un sadomasoquista con alergia al cuero|Una absenta en ayunas|Mis vergüenzas al aire|Un exorcismo a base de chupitos|Una dominatrix que pide factura|Un atraco con un pepino|Las nalgas del socorrista|Un yonqui dando consejos financieros|Una despedida de soltero con tres detenidos|Un polvo por lástima
+Un pene con forma de interrogación|Una asesina con muy buen cutis|Cinco gramos escondidos en el sujetador|Un sexting enviado al grupo del trabajo|Un desgraciado con suerte|Las esposas peludas de la vecina|Un vibrador a máxima potencia|Una autopsia con público|Chupar un sapo por curiosidad|Un calvo cachondo|Un notario en tanga|Potar en el taxi y negarlo todo|Un mafioso llorando en el bidé|Lubricante sabor callos a la madrileña|Un hijo de puta con encanto
+Una urna funeraria usada como cenicero|Oler los calzoncillos para ver si aguantan otro día|Un forense que come pipas mientras trabaja|Guardar las uñas cortadas en un tarro|Mi colección de dientes ajenos|Una mancha marrón de origen desconocido|Un enterrador con mucho sentido del humor|Mear en la ducha de tus suegros|Un muerto que todavía recibe WhatsApps|Sacarse un moco en un semáforo
+Una abuela embalsamada presidiendo la cena|Un pedo con premio en plena reunión|Que se conecte el porno al altavoz del salón|Una verruga con nombre propio|Hablar con un maniquí llamado Paqui|Un ataúd de segunda mano|Las hemorroides del conductor del autobús|Espiar el contenedor del vecino de madrugada|Un tanga olvidado en casa de tus suegros|Comerse las costras a escondidas
+Una sierra mecánica y un lunes malo|Saludar a alguien que saludaba al de detrás|Un peluquín flotando en la sopa del velatorio|Chuparse los dedos después de hurgarse el ombligo|Una diarrea en la primera cita|Mandar "te echo de menos" al fontanero|Un congelador con etiquetas de nombres|Contarle tus traumas sexuales al repartidor|Un sepulturero que liga en horario laboral|Buscarse en Google a las cuatro de la mañana
+Unas cenizas confundidas con sal gorda|Un herpes como un garbanzo|Ensayar discusiones delante del espejo|Un taxidermista demasiado cariñoso|Que tu madre encuentre tus esposas|Un gemido que se oyó en todo el edificio|Una peste a muerto que sale del trastero|Reutilizar la seda dental|Un carnicero que silba nanas inquietantes|Tropezar y fingir que ibas a correr
+Una ouija que solo pide dinero|Llamar "mamá" al jefe en plena bronca|Un zurullo que no se va ni a la tercera|La herencia escondida dentro de un muerto|Dormir abrazado a una foto de tu casero|Un testamento leído a carcajadas|Las bragas de la suerte sin lavar|Un caníbal que pide la carne muy hecha|Morir sin borrar el historial|Un sobaco que hace llorar
+Una momia en el armario del piso de alquiler|Que te pillen bailando desnudo|Un moco colgando en la entrevista de trabajo|Disfrazar al difunto para que salga en la foto|Lamer la tapa del yogur de un desconocido|Un gatillazo seguido de llanto desconsolado|Una bolsa de basura que pesa sospechosamente|Masticar el chicle de debajo de la mesa|Un coche fúnebre haciendo trompos|Cantar saetas sentado en el váter
+Una dentadura postiza mordiendo a traición|Practicar besos con un melón maduro|Un obituario lleno de faltas de ortografía|Rascarse el culo y olerse la mano|Un viudo que ya está en Tinder|Un preservativo pegado en la suela|Resucitar en mitad de la incineración|Fingir tu muerte para no pagar una ronda|Una crema antihongos usada como mayonesa|Mi ropa interior con agujeros en el hospital
+Un esqueleto haciendo twerking|Hacer pis en el lavabo por pereza|Una autopsia hecha con cuchara sopera|Que te suene una tripa en un minuto de silencio|Un vecino que colecciona pelos de desagüe|Enseñar sin querer la foto del grano en la ingle|Una morgue con karaoke los viernes|Preguntar cuándo sale de cuentas a un señor|Un calcetín usado como filtro de café|Aplaudir solo al final de una misa`.split(/[|\n]/);
+const Q=`Lo que me pone a cien es ___.|La autopsia reveló ___.|Mi camello ahora también vende ___.|En la cama soy como ___.|Me han echado del tanatorio por ___.|La Guardia Civil abrió el maletero y apareció ___.|Mi última voluntad antes de palmarla: ___.|En mi mesilla de noche solo hay ___.|La cena de empresa se fue a la mierda por ___.|Mi terapeuta dimitió al oír hablar de ___.
+No hay quien se corra con ___ delante.|Para salir de la cárcel solo necesito ___.|La nueva postura del Kamasutra se llama ___.|Huele a porro, a sudor y a ___.|El arma homicida fue ___.|Mi perfil de Tinder promete ___.|Lo que pasó en Benidorm: ___.|Cariño, no es lo que parece, es ___.|El cura se puso blanco al ver ___.|Me gasté la paga extra en ___.
+Mi noche perfecta: ___ y, de postre, ___.|Maté dos pájaros de un tiro: ___ y ___.|La película porno del año: "___ contra ___".|Empezamos con ___ y acabamos en urgencias con ___.|La policía busca a ___ por agredir a ___.
+Al exhumar el cadáver encontraron ___.|Mi vicio más repugnante es ___.|Casi me muero de vergüenza por culpa de ___.|En el velatorio nadie esperaba ver ___.|Cuando nadie mira, disfruto con ___.|El fantasma de mi casa está harto de ___.|La funeraria ofrece de regalo ___.|Mis suegros dejaron de hablarme tras descubrir ___.|En urgencias todavía se ríen de ___.|El secreto que me llevaré a la tumba es ___.
+El asesino siempre dejaba en la escena ___.|Debajo de las uñas del muerto había ___.|La vecina llamó a la policía al ver ___.|Lo que arruinó mi noche de bodas: ___.|En mi congelador, detrás de los guisantes, hay ___.|La médium contactó con el más allá y le contestó ___.|Mi jefe ha visto en mi móvil ___.|Para superar el luto recomiendo ___.|Lo más asqueroso del piso compartido es ___.|En la reencarnación me tocará ser ___.
+Antes de morir quiero probar ___ mezclado con ___.|El forense no distinguía entre ___ y ___.|Mi confesión en la boda: ___ mientras pensaba en ___.|Heredé ___, pero mi hermano se quedó con ___.|De ___ a ___ hay solo una mala borrachera.`.split(/[|\n]/);
+
+const $=s=>document.querySelector(s), box=$('#game');
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const rnd=n=>{const u=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(u);while(u[0]>=lim);return u[0]%n};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const range=n=>shuffle([...Array(n).keys()]);
+const status=t=>$('#st').textContent=t;
+
+let me=LS.get('hdp'), peer, conn, S, V, sel=[], lastHand=[], lastMsg=0, timer;
+const conns=new Map();
+const isHost=()=>me?.role==='host';
+
+/* ---------- Audio y confeti ---------- */
+let ac, mute=false;
+function tone(f,d=.1,at=0,type='triangle',v=.12){
+  if(mute||!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+}
+function party(){
+  for(let i=0;i<14;i++)tone(110,.07,i*.05,'square',.06);
+  [523,659,784,1046].forEach((f,i)=>tone(f,.35,.75+i*.12));
+  for(let i=0;i<90;i++)tone(900+Math.random()*2500,.025,1.2+Math.random()*1.8,'sawtooth',.025);
+  const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const P=[...Array(160)].map((_,i)=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:3+Math.random()*4,c:['#22c55e','#f59e0b','#ef4444','#fff'][i%4]}));
+  const end=Date.now()+3500;
+  (function f(){x.clearRect(0,0,c.width,c.height);if(Date.now()>end)return;
+    for(const p of P){p.y+=p.v;p.x+=Math.sin(p.y/30);x.fillStyle=p.c;x.fillRect(p.x,p.y,7,11)}requestAnimationFrame(f)})();
+}
+
+/* ---------- Lógica del anfitrión ---------- */
+const newGame=()=>({players:[],deck:range(A.length),disc:[],qd:range(Q.length),q:null,master:null,phase:'idle',subs:[],win:null,sug:null,round:0});
+const fill=p=>{while(p.hand.length<5&&S.deck.length)p.hand.push(S.deck.pop())};
+function viewFor(p){
+  const m=S.master===p.id;
+  return{me:p.id,hand:m?[]:p.hand,master:S.master,sug:S.sug,q:S.q,phase:S.phase,round:S.round,win:S.win,
+    players:S.players.map(({id,name,pts,on})=>({id,name,pts,on,sent:S.subs.some(s=>s.pid===id)})),
+    subs:m&&S.phase==='play'?S.subs.map(s=>s.cards):[],
+    empty:!S.deck.length&&S.players.some(x=>x.hand.length<5&&!S.subs.some(s=>s.pid===x.id))};
+}
+function sync(){
+  LS.set('hdpS',{room:me.room,S});
+  for(const p of S.players){
+    const v=viewFor(p);
+    if(p.token===me.token)show(v);
+    else{const c=conns.get(p.token);if(c?.open)c.send({t:'view',v})}
+  }
+}
+function act(token,m){
+  let p=S.players.find(x=>x.token===token);
+  if(m.t==='join'){
+    if(!p){p={token,id:uid(),name:String(m.name).slice(0,16),pts:0,hand:[],on:true};S.players.push(p);fill(p)}
+    p.on=true;return sync();
+  }
+  if(!p)return;
+  const master=S.master===p.id, host=token===me.token;
+  if(m.t==='master'&&S.phase==='idle'){S.master=p.id;if(!S.qd.length)S.qd=range(Q.length);const t=Q[S.qd.pop()];S.q={t,n:t.split('___').length-1};S.phase='play';S.round++}
+  else if(m.t==='pick'&&S.phase==='play'&&!master&&!S.subs.some(s=>s.pid===p.id)){
+    const ids=[...new Set(m.ids)];
+    if(ids.length!==S.q.n||!ids.every(i=>p.hand.includes(i)))return;
+    p.hand=p.hand.filter(i=>!ids.includes(i));
+    S.subs.splice(rnd(S.subs.length+1),0,{pid:p.id,cards:ids});
+  }
+  else if(m.t==='choose'&&master&&S.phase==='play'&&m.round===S.round&&S.subs[m.i]){
+    const s=S.subs[m.i],w=S.players.find(x=>x.id===s.pid);w.pts++;S.win={name:w.name,cards:s.cards};S.phase='win';
+  }
+  else if(m.t==='next'&&(master||host)&&S.phase!=='idle'){
+    // Ronda anulada: se devuelven las cartas. Ronda resuelta: van al descarte.
+    for(const s of S.subs){if(S.phase==='win')S.disc.push(...s.cards);else S.players.find(x=>x.id===s.pid).hand.push(...s.cards)}
+    const i=S.players.findIndex(x=>x.id===S.master);
+    const order=[...S.players.slice(i+1),...S.players.slice(0,i+1)];
+    S.sug=(order.find(x=>x.on)||order[0]).id;
+    S.subs=[];S.win=S.q=S.master=null;S.phase='idle';S.players.forEach(fill);
+  }
+  else if(m.t==='shuffle'&&host){S.deck=shuffle([...S.deck,...S.disc]);S.disc=[];S.players.filter(x=>!S.subs.some(s=>s.pid===x.id)).forEach(fill)}
+  else if(m.t==='reset'&&host){const ps=S.players;S=newGame();S.players=ps;ps.forEach(x=>{x.pts=0;x.hand=[];fill(x)})}
+  else return;
+  sync();
+}
+function setOn(token,on){const p=S.players.find(x=>x.token===token);if(p&&p.on!==on){p.on=on;sync()}}
+
+/* ---------- Conexión ---------- */
+const pid=()=>'hdpllega-'+me.room;
+function start(){
+  clearInterval(timer);peer?.destroy();status('Conectando…');
+  $('#join').hidden=true;$('#game').hidden=false;
+  isHost()?host():guest();
+}
+function host(){
+  const saved=LS.get('hdpS');S=saved?.room===me.room?saved.S:newGame();
+  S.players.forEach(p=>p.on=p.token===me.token);
+  peer=new Peer(pid());
+  peer.on('open',()=>{status('');act(me.token,{t:'join',name:me.name})});
+  peer.on('connection',c=>{
+    let tk;
+    c.on('data',m=>{
+      if(m.t==='join'&&typeof m.token==='string'&&m.token!==me.token){tk=m.token;c.seen=Date.now();conns.set(tk,c);act(tk,m)}
+      else if(tk&&conns.get(tk)===c){c.seen=Date.now();if(m.t==='ping'){c.send({t:'pong'});setOn(tk,true)}else act(tk,m)}
+    });
+    c.on('close',()=>{if(conns.get(tk)===c)setOn(tk,false)});
+  });
+  peer.on('disconnected',()=>{status('Sala en pausa. Reconectando…');setTimeout(()=>!peer.destroyed&&peer.reconnect(),2000)});
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'){status('Recuperando la sala, espera unos segundos…');setTimeout(start,4000)}
+    else status('Error de conexión ('+e.type+'). Reintentando…');
+  });
+  timer=setInterval(()=>{
+    if(peer.open)status('');
+    for(const[tk,c]of conns)if(Date.now()-c.seen>15000)setOn(tk,false);
+  },5000);
+}
+function guest(){
+  const dial=()=>{
+    lastMsg=Date.now();conn?.close();
+    if(peer.disconnected){peer.reconnect();return}
+    if(!peer.open)return;
+    const c=conn=peer.connect(pid(),{reliable:true});
+    c.on('open',()=>c.send({t:'join',token:me.token,name:me.name}));
+    c.on('data',m=>{lastMsg=Date.now();status('');if(m.t==='view')show(m.v)});
+  };
+  peer=new Peer();
+  peer.on('open',dial);
+  peer.on('error',e=>status(e.type==='peer-unavailable'?'El anfitrión no está. Partida en pausa, reintentando…':'Error de conexión. Reintentando…'));
+  timer=setInterval(()=>{
+    if(Date.now()-lastMsg>12000){status('Sin respuesta del anfitrión. Reconectando…');peer.destroyed?start():dial()}
+    else if(conn?.open)conn.send({t:'ping'});
+  },4000);
+}
+const send=m=>isHost()?act(me.token,m):conn?.open?conn.send(m):status('Sin conexión, espera a reconectar.');
+
+/* ---------- Interfaz ---------- */
+function show(v){
+  if(V){
+    if(v.phase==='win'&&V.phase!=='win')party();
+    else if(String(v.hand)!==String(V.hand))tone(300,.12);
+  }
+  if(!V||V.round!==v.round||v.phase!=='play')sel=[];
+  lastHand=V?V.hand:[];V=v;render();
+}
+const btn=(a,t,c='',dis=false)=>`<button data-a="${a}" class="${c}" ${dis?'disabled':''}>${t}</button>`;
+const cards=ids=>ids.map((i,n)=>`<div class="card">${esc(A[i])}${ids.length>1?`<b>${n+1}</b>`:''}</div>`).join('');
+function render(){
+  const v=V,m=v.master===v.me,ps=v.players,mine=ps.find(p=>p.id===v.me),mp=ps.find(p=>p.id===v.master);
+  let h=`<div>Sala <span class="mk">${esc(me.room)}</span></div>`;
+  if(isHost())h+=btn('wa','Compartir por WhatsApp');
+  if(v.phase==='idle'){
+    const s=ps.find(p=>p.id===v.sug);
+    h+=`<p>${s?'Le toca ser Máster a '+esc(s.name):'¿Quién empieza de Máster?'}</p>`+btn('master','SER MASTER',v.sug===v.me?'sug':'pri');
+  }else{
+    h+=`<h2>${m?'MASTER':'Máster: '+esc(mp?.name)}</h2><div class="card q">${esc(v.q.t)}</div>`;
+  }
+  if(v.phase==='play'){
+    if(m){
+      h+=`<p>Jugadas recibidas: ${v.subs.length} de ${ps.filter(p=>p.on&&p.id!==v.me).length}</p>`;
+      h+=v.subs.map((s,i)=>`<div style="border:2px ${sel[0]===i?'solid var(--g)':'dashed #555'};border-radius:12px;padding:4px;margin:10px 0" data-s="${i}">${cards(s)}</div>`).join('');
+      h+=btn('choose','ELEGIR GANADORA','pri',!sel.length)+btn('next','RONDA TERMINADA');
+    }else if(mine.sent)h+='<p>Jugada enviada. Decide el Máster…</p>';
+  }
+  if(v.phase==='win'){
+    h+=`<h2>Gana ${esc(v.win.name)}</h2>${cards(v.win.cards)}`;
+    if(m||isHost())h+=btn('next','SIGUIENTE RONDA','pri');
+  }
+  if(v.phase!=='win'&&isHost()&&!m&&v.phase==='play')h+=btn('next','Anular ronda');
+  if(v.empty)h+=`<p style="color:var(--am)">NO QUEDAN CARTAS</p>`+(isHost()?btn('shuffle','BARAJAR Y REPARTIR','pri'):'');
+  if(!m){
+    const can=v.phase==='play'&&!mine.sent;
+    h+=v.hand.map(i=>{const n=sel.indexOf(i);return`<button class="card ${n>-1?'sel':''} ${lastHand.includes(i)?'':'new'}" ${can?`data-c="${i}"`:''}>${esc(A[i])}${n>-1&&v.q?.n>1?`<b>${n+1}</b>`:''}</button>`}).join('');
+    if(can)h+=btn('pick','ENVIAR','pri',sel.length!==v.q.n);
+  }
+  h+='<table>'+[...ps].sort((a,b)=>b.pts-a.pts).map(p=>`<tr><td>${p.on?'🟢':'⚪'} ${esc(p.name)}${p.sent&&v.phase==='play'?' ✔':''}</td><td>${p.pts}</td></tr>`).join('')+'</table>';
+  box.innerHTML=h;lastHand=v.hand;
+}
+box.onclick=e=>{
+  const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]'),a=e.target.closest('[data-a]')?.dataset.a;
+  if(c){
+    const i=+c.dataset.c;
+    if(sel.includes(i))sel=sel.filter(x=>x!==i);else{sel.push(i);if(sel.length>V.q.n)sel.shift()}
+    tone(660,.06);render();
+  }else if(s){sel=[+s.dataset.s];tone(660,.06);render()}
+  else if(a==='wa'){
+    const url=location.origin+location.pathname+'?sala='+me.room;
+    open('https://wa.me/?text='+encodeURIComponent('Entra a jugar a HDP Versión Llega: '+url),'_blank');
+  }else if(a==='pick'){
+    const ids=[...sel];box.querySelectorAll('.sel').forEach(el=>el.classList.add('out'));tone(200,.2);
+    e.target.disabled=true;setTimeout(()=>send({t:'pick',ids}),250);
+  }else if(a==='choose'){send({t:'choose',i:sel[0],round:V.round});sel=[]}
+  else if(a)send({t:a});
+};
+const view=id=>['home','join','game'].forEach(x=>$('#'+x).hidden=x!==id);
+$('#bGo').onclick=()=>{
+  if(peer&&!peer.destroyed)return view('game');
+  view('join');
+};
+$('#bEnter').onclick=()=>{
+  const name=$('#nm').value.trim(),code=$('#code').value.trim().toUpperCase();
+  if(!name)return status('Escribe tu nombre.');
+  const room=code||Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rnd(31)]).join('');
+  const same=me?.room===room;
+  me={name,room,token:same?me.token:uid(),role:same?me.role:code?'guest':'host'};
+  LS.set('hdp',me);start();
+};
+$('#bHome').onclick=()=>view('home');
+$('#bHow').onclick=()=>$('#how').showModal();
+$('#bReset').onclick=()=>{
+  if(!isHost()||!S)return alert('Solo el anfitrión puede reiniciar, con la sala abierta.');
+  if(confirm('¿Borrar puntos y rondas y repartir de nuevo?')){act(me.token,{t:'reset'});view('game')}
+};
+$('#bMute').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇 Silencio':'🔊 Sonido'};
+addEventListener('pointerdown',()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()});
+
+/* ---------- Arranque y reconexión ---------- */
+const link=new URLSearchParams(location.search).get('sala')?.toUpperCase();
+if(link)$('#code').value=link;
+if(me){$('#nm').value=me.name;if(!link||link===me.room){$('#code').value=me.room;view('game');start()}}
+if(link&&(!me||me.room!==link))view('join');
+})();
+</script>
+</body>
+</html>
