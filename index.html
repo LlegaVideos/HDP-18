@@ -220,7 +220,6 @@ function start(){
 function host(){
   const saved=LS.get('hdpS2');S=saved?.room===me.room?saved.S:newGame();
   S.players.forEach(p=>p.on=p.token===me.token);
-  // Destruir peer anterior para liberar el ID
   if(peer&&!peer.destroyed){try{peer.destroy()}catch{}}
   let retry=0;
   const boot=()=>{
@@ -370,8 +369,8 @@ $('#bEnter').onclick=()=>{
   const name=$('#nm').value.trim(),code=$('#code').value.trim().toUpperCase();
   if(!name)return status('Escribe tu nombre.');
   const room=code||Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rnd(31)]).join('');
-  const same=me?.room===room;
-  me={name,emoji:$('#em').value,room,token:same?me.token:uid(),role:same?me.role:code?'guest':'host'};
+  const same=me?.room===room&&Boolean(code);
+  me={name,emoji:$('#em').value,room,token:same?me.token:uid(),role:same?me.role:(code?'guest':'host')};
   LS.set('hdp',me);start();
 };
 $('#bHome').onclick=()=>view('home');
@@ -386,7 +385,12 @@ addEventListener('pointerdown',()=>{ac??=new (window.AudioContext||window.webkit
 /* ---------- Arranque y reconexión ---------- */
 const link=new URLSearchParams(location.search).get('sala')?.toUpperCase();
 if(link)$('#code').value=link;
-if(me){$('#nm').value=me.name;$('#em').value=me.emoji||'😎';if(!link||link===me.room){$('#code').value=me.room;view('game');start()}}
+if(me){
+  $('#nm').value=me.name;
+  $('#em').value=me.emoji||'😎';
+  if(link&&link===me.room){$('#code').value=me.room;view('game');start()}
+  else if(!link&&me.role==='host'){$('#code').value=me.room;view('game');start()}
+}
 if(link&&(!me||me.room!==link))view('join');
 })();
 </script>
