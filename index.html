@@ -2,26 +2,26 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HDP +18 Versión Llega</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{--g:#22c55e;--am:#ffc233;--pk:#d6409f;--pk2:#96236f;--ink:#2b1648}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;color:#fff;font:800 18px Nunito,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#7b3fe4,#43188a 45%,#1d0a45) fixed}
-main{max-width:480px;margin:auto;padding:72px 16px 36px;text-align:center}
+body{margin:0;min-height:100vh;color:#fff;font:800 18px Nunito,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#7b3fe4,#43188a 45%,#1d0a45);background-color:#1d0a45;min-height:100dvh;overflow-wrap:anywhere;touch-action:manipulation}
+main{max-width:560px;margin:auto;padding:calc(64px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));text-align:center}
 h1,h2,.mk{font-family:Fredoka,system-ui,sans-serif;font-weight:700}
 h1{font-size:clamp(34px,11vw,54px);line-height:1;margin:20px 0 32px;text-shadow:0 4px 0 #ff3fa4,0 8px 24px #0006}
 h2{margin:18px 0 8px;text-shadow:0 3px 0 #0004}
-button,input{font:800 16px Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:14px 20px;margin:6px 4px;max-width:100%}
+button,input,select{font:800 16px Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:14px 20px;margin:6px 4px;max-width:100%}
 button{cursor:pointer;color:#fff;background:#6d35c9;box-shadow:0 5px 0 #43188a;transition:transform .15s,opacity .25s,background .2s}
 button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #43188a}
 button:focus-visible,input:focus-visible{outline:3px solid var(--am);outline-offset:2px}
 button:disabled{opacity:.45}
+select{width:100%;background:#fff;color:var(--ink);text-align:center;font-size:22px}
 input{width:100%;text-align:center;background:#fff;color:var(--ink);box-shadow:inset 0 3px 0 #0002}
 .pri{background:linear-gradient(#34d8ff,#1786d9);box-shadow:0 5px 0 #0d5a96;font-size:19px}
 #bGo,#bEnter,.pri[data-a]{width:100%}
-.sug{background:var(--am);color:var(--ink);box-shadow:0 5px 0 #b98200,0 0 24px var(--am)}
 .card{display:block;width:100%;margin:12px 0;padding:16px 48px;position:relative;text-align:center;line-height:1.3;font:800 18px Nunito,system-ui,sans-serif;color:#fff;background:linear-gradient(#e655b4,var(--pk));border:3px solid #ff9bda;border-radius:16px;box-shadow:0 5px 0 var(--pk2)}
 .card.q{background:#fff;color:var(--ink);border:0;font:600 24px Fredoka,system-ui,sans-serif;padding:34px 20px 24px;margin-top:28px;box-shadow:0 7px 0 #c9b5ee,0 16px 30px #0005}
 .pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#8b4be8;color:#fff;font:800 14px Nunito,sans-serif;padding:6px 18px;border-radius:99px;border:3px solid #fff}
@@ -34,7 +34,7 @@ input{width:100%;text-align:center;background:#fff;color:var(--ink);box-shadow:i
 .play.on{border:3px solid var(--g);background:#22c55e30}
 .hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .hud span{background:#0004;border-radius:99px;padding:6px 14px;font-size:15px}
-#bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:4px 10px;background:#1d0a45e6;z-index:2}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(4px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));background:#1d0a45e6;z-index:2}
 #bar button{padding:8px 14px;font-size:14px}
 #st{color:var(--am);min-height:24px}
 table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:22px}
@@ -51,6 +51,20 @@ dialog{background:#fff;color:var(--ink);border:0;border-radius:22px;max-width:mi
 dialog::backdrop{background:#12052ccc}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;margin:12px 0}
+.hand .card{margin:0;padding:12px 8px;min-height:74px;height:100%;font-size:clamp(14px,3.9vw,17px);display:flex;align-items:center;justify-content:center;hyphens:auto}
+.hand .card b{top:-6px;right:-4px;margin:0}
+li{list-style:none}
+td .em{font-size:24px;margin-right:8px}
+.off{opacity:.45;filter:grayscale(1)}
+#cd{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#1a1712}
+#cd div{width:min(80vw,70vh);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;border:6px double #efe6d2;background:conic-gradient(#0007 var(--a),#8d8470 0);animation:sweep 1s linear infinite}
+#cd div::before,#cd div::after{content:"";position:absolute;background:#efe6d2aa;width:140%;height:2px}
+#cd div::after{width:2px;height:140%}
+#cd span{position:relative;z-index:1;font:700 min(42vw,38vh)/1 Fredoka,sans-serif;color:#fff;text-shadow:0 0 20px #000}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes sweep{to{--a:360deg}}
+@media(max-width:340px){main{font-size:16px}.hand .card{font-size:13px;padding:10px 5px}}
 </style>
 </head>
 <body>
@@ -66,16 +80,18 @@ dialog::backdrop{background:#12052ccc}
 <section id="join" hidden>
 <h2>¿Quién eres?</h2>
 <input id="nm" maxlength="16" placeholder="Tu nombre"><br>
+<select id="em" aria-label="Elige tu emoji"><option>😂</option><option>🤣</option><option>😍</option><option>🥰</option><option>😊</option><option>😎</option><option>😭</option><option>😘</option><option>🤔</option><option>😅</option><option>😈</option><option>🤪</option><option>🐶</option><option>🐱</option><option>🦊</option><option>🐻</option><option>🐼</option><option>🦁</option><option>🐵</option><option>🦄</option></select><br>
 <input id="code" maxlength="5" placeholder="Código (vacío = crear sala)"><br>
 <button id="bEnter" class="pri">Entrar</button>
 </section>
 <section id="game" hidden></section>
 </main>
+<div id="cd" hidden aria-live="assertive"><div><span></span></div></div>
 <canvas id="fx"></canvas>
 <dialog id="how">
 <h2>Cómo se juega</h2>
-<p>Cada jugador tiene 5 cartas. Por turnos, uno es el <b>Máster</b>: saca la pregunta y la lee.</p>
-<p>Los demás envían 1 o 2 cartas (según los huecos). El Máster elige la mejor sin saber de quién es. El autor gana 1 punto.</p>
+<p>Cada jugador tiene 10 cartas. El primero en entrar inicia la partida y el Máster se asigna solo.</p>
+<p>Los demás envían 1 o 2 cartas. Cuando han enviado todos, el Máster puede descartar hasta 5 de sus cartas, pulsa Descarte finalizado y elige la mejor sin saber de quién es. El autor gana 1 punto.</p>
 <p>No hay final: se juega hasta que os canséis.</p>
 <form method="dialog"><button>Entendido</button></form>
 </dialog>
@@ -99,14 +115,17 @@ Unas cenizas confundidas con sal gorda|Un herpes como un garbanzo|Ensayar discus
 Una ouija que solo pide dinero|Llamar "mamá" al jefe en plena bronca|Un zurullo que no se va ni a la tercera|La herencia escondida dentro de un muerto|Dormir abrazado a una foto de tu casero|Un testamento leído a carcajadas|Las bragas de la suerte sin lavar|Un caníbal que pide la carne muy hecha|Morir sin borrar el historial|Un sobaco que hace llorar
 Una momia en el armario del piso de alquiler|Que te pillen bailando desnudo|Un moco colgando en la entrevista de trabajo|Disfrazar al difunto para que salga en la foto|Lamer la tapa del yogur de un desconocido|Un gatillazo seguido de llanto desconsolado|Una bolsa de basura que pesa sospechosamente|Masticar el chicle de debajo de la mesa|Un coche fúnebre haciendo trompos|Cantar saetas sentado en el váter
 Una dentadura postiza mordiendo a traición|Practicar besos con un melón maduro|Un obituario lleno de faltas de ortografía|Rascarse el culo y olerse la mano|Un viudo que ya está en Tinder|Un preservativo pegado en la suela|Resucitar en mitad de la incineración|Fingir tu muerte para no pagar una ronda|Una crema antihongos usada como mayonesa|Mi ropa interior con agujeros en el hospital
-Un esqueleto haciendo twerking|Hacer pis en el lavabo por pereza|Una autopsia hecha con cuchara sopera|Que te suene una tripa en un minuto de silencio|Un vecino que colecciona pelos de desagüe|Enseñar sin querer la foto del grano en la ingle|Una morgue con karaoke los viernes|Preguntar cuándo sale de cuentas a un señor|Un calcetín usado como filtro de café|Aplaudir solo al final de una misa`.split(/[|\n]/);
+Un esqueleto haciendo twerking|Hacer pis en el lavabo por pereza|Una autopsia hecha con cuchara sopera|Que te suene una tripa en un minuto de silencio|Un vecino que colecciona pelos de desagüe|Enseñar sin querer la foto del grano en la ingle|Una morgue con karaoke los viernes|Preguntar cuándo sale de cuentas a un señor|Un calcetín usado como filtro de café|Aplaudir solo al final de una misa
+Un lametón en la oreja|Una paloma con antecedentes|Un bidé lleno de sangría|Un cura en tanga de leopardo|Una verga dibujada en el acta|Un magreo en el ascensor|Una tarta de marihuana de la abuela|Un muerto con la bragueta abierta|Un capullo con megáfono propio|El sudor de un portero de discoteca|Un pollazo accidental|Una rave en el asilo|Un cuchillo jamonero sin jamón|Un satisfyer sin batería|Un borracho abrazando una farola|Una meada épica desde el balcón|Un fiambre en el asiento del copiloto|Un cuñado que abre el cajón prohibido|Un tío en pelotas regando|Una raya de pimentón|Un strip póker con los suegros|Las cenizas del abuelo en el aspirador|Un eructo con sabor a anís|Un mamarracho con descapotable|Un polvo en el probador|Un látigo comprado en Wallapop|Un ginecólogo aficionado|Una resaca de tres provincias|Un culo operado en Turquía|Un secuestro muy mal organizado|Una foto en bolas en el grupo de padres|Un porrete antes de la misa|Un testigo que habla demasiado|Un sugar daddy en el paro|Una cama redonda que chirría|Un pedo vaginal inoportuno|Un verdugo con vértigo|Un chute de café con whisky|Un proctólogo con las manos frías|Un cornudo con mucha paciencia|Un gemelo malvado en calzoncillos|Una peluca púbica|Un asesinato por el mando de la tele|Un beso con sabor a ajo|Una caca en la piscina municipal|Un profesor de sexo tántrico de Albacete|Un machete en la guantera|Un condón usado de marcapáginas|Una vomitona en la tarta nupcial|Un fantasma salido|Un masajista con final infeliz|Un tripón asomando en la videollamada|Un pañal de adulto reventón|Un forense con resaca|Un chantaje con fotos del culo|Un plátano sospechosamente pringoso|Una abuela traficando con éxtasis|Un enano de jardín degollado|Una ducha cada dos domingos|Un suegro que no llama antes de entrar|Un striptease en el velatorio|Una almorrana rebelde|Un cubata de colonia|Un gemido falso en una reunión de Zoom|Un alijo en la caja de galletas danesas|Un fiestero que no pilla la indirecta|Un grano enorme en el escroto|Una bofetada con un calamar|Un polígamo agotado|Un ahorcado jugando al ahorcado|Un sofá que ha visto demasiado|Una lefa de misterioso dueño|Un cobrador del frac en mi funeral|Un sonámbulo en pelotas|Un zombi con juanetes|Un puticlub con tarjeta de puntos|Una maldición gitana mal pronunciada|Un cadáver jugando al parchís|Un tanga de esparto|Una siesta con el enemigo|Un baboso en la barra|Una colilla en la paella|Un kamasutra para lumbares|Un fotomatón usado como picadero|Un mordisco en la nalga|Un tarado con motosierra eléctrica|Un flemón en plena orgía|Un mechón de pelo en un sobre|Un coma etílico con público|Un pito pintado en la frente|Un juez que se droga con Frenadol|Una coartada a base de porno|Un funeral con barra libre|Un ombligo con pelusa centenaria|Un ladrón que se queda a cenar|Una despedida de casada|Un aliento capaz de matar|Un arnés talla XXL|Un cuerpo envuelto en una alfombra|Un meón de piscina reincidente|Un tuerto guiñando|Una bragueta rota en el juzgado|Un sacristán con petaca|Un vecino que folla con la ventana abierta|Una pastilla azul en el gazpacho|Un moratón con forma de dentadura|Un culturista que llora al correrse|Una sobredosis de torreznos|Un calcetín tieso|Un exhibicionista con gabardina de Zara|Una orgía cancelada por lluvia|Un lametazo de desconocido|Un hacha envuelta para regalo|Un striptease de mi padre|Una ladilla con nombre|Un porno de los noventa en VHS|Un pis de madrugada en una maceta|Un gilipuertas con patinete|Un disparo en el pie|Una nevera llena de dedos de fuet|Un culo que aplaude|Un médium borracho|Una cita a ciegas con un primo|Un chorro de nata en sitios raros|Un cadáver que bosteza|Un fumador de orégano|Un masoquista en Ikea|Un tanga de lentejuelas|Un testamento escrito en una servilleta|Un polvo rápido entre anuncios|Una paliza con una barra de pan|Un juguete sexual en el escáner del aeropuerto|Un dealer con factura|Un cuesco en el confesionario|Una teta fuera en el telediario|Un señor oliendo sillines|Un velatorio equivocado|Un babuino cachondo|Una fianza pagada en monedas|Un secreto de alcoba a gritos|Un pelo en la lengua de origen dudoso|Un bikini de macramé|Un psicópata que da los buenos días|Un chupetón a los sesenta|Una fregona sospechosamente roja|Un DJ puesto hasta las cejas|Una noche loca con el butanero|Un embalsamador con hipo|Un orinal de diseño|Un adiós sin pantalones|Un vecino nudista con prisa|Una petaca escondida en el andador|Un lío de faldas en el asilo|Una multa por follar en doble fila|Un bote de vaselina familiar|Un mimo diciendo guarradas|Una cabra en el jacuzzi|Un tatuaje del ex en la nalga|Un velador lleno de porros|Un resbalón con final obsceno`.split(/[|\n]/);
 const Q=`Lo que me pone a cien es ___.|La autopsia reveló ___.|Mi camello ahora también vende ___.|En la cama soy como ___.|Me han echado del tanatorio por ___.|La Guardia Civil abrió el maletero y apareció ___.|Mi última voluntad antes de palmarla: ___.|En mi mesilla de noche solo hay ___.|La cena de empresa se fue a la mierda por ___.|Mi terapeuta dimitió al oír hablar de ___.
 No hay quien se corra con ___ delante.|Para salir de la cárcel solo necesito ___.|La nueva postura del Kamasutra se llama ___.|Huele a porro, a sudor y a ___.|El arma homicida fue ___.|Mi perfil de Tinder promete ___.|Lo que pasó en Benidorm: ___.|Cariño, no es lo que parece, es ___.|El cura se puso blanco al ver ___.|Me gasté la paga extra en ___.
 Mi noche perfecta: ___ y, de postre, ___.|Maté dos pájaros de un tiro: ___ y ___.|La película porno del año: "___ contra ___".|Empezamos con ___ y acabamos en urgencias con ___.|La policía busca a ___ por agredir a ___.
 Al exhumar el cadáver encontraron ___.|Mi vicio más repugnante es ___.|Casi me muero de vergüenza por culpa de ___.|En el velatorio nadie esperaba ver ___.|Cuando nadie mira, disfruto con ___.|El fantasma de mi casa está harto de ___.|La funeraria ofrece de regalo ___.|Mis suegros dejaron de hablarme tras descubrir ___.|En urgencias todavía se ríen de ___.|El secreto que me llevaré a la tumba es ___.
 El asesino siempre dejaba en la escena ___.|Debajo de las uñas del muerto había ___.|La vecina llamó a la policía al ver ___.|Lo que arruinó mi noche de bodas: ___.|En mi congelador, detrás de los guisantes, hay ___.|La médium contactó con el más allá y le contestó ___.|Mi jefe ha visto en mi móvil ___.|Para superar el luto recomiendo ___.|Lo más asqueroso del piso compartido es ___.|En la reencarnación me tocará ser ___.
-Antes de morir quiero probar ___ mezclado con ___.|El forense no distinguía entre ___ y ___.|Mi confesión en la boda: ___ mientras pensaba en ___.|Heredé ___, pero mi hermano se quedó con ___.|De ___ a ___ hay solo una mala borrachera.`.split(/[|\n]/);
+Antes de morir quiero probar ___ mezclado con ___.|El forense no distinguía entre ___ y ___.|Mi confesión en la boda: ___ mientras pensaba en ___.|Heredé ___, pero mi hermano se quedó con ___.|De ___ a ___ hay solo una mala borrachera.
+El after terminó cuando apareció ___.|Mi abuela me ha dejado en herencia ___.|Lo peor que encontré en el hotel: ___.|El ingrediente secreto de mi paella es ___.|Me han vetado en el gimnasio por ___.|En mi despedida de soltero no faltará ___.|El juez archivó el caso tras ver ___.|Mi ex me dejó por culpa de ___.|Lo que más me excita en secreto: ___.|El Ayuntamiento ha prohibido ___.|Santa Claus dejó bajo el árbol ___.|En el tanatorio huele a ___.|Mi nuevo negocio consiste en ___.|El médico fue claro: nada de ___.|La boda se canceló por ___.|El vídeo viral de hoy muestra ___.|Siempre llevo en el bolso ___.|Mi superpoder es ___.|Lo que escondo debajo de la cama es ___.|Perdí la virginidad gracias a ___.|La última cena incluía ___.|El pueblo entero comenta lo de ___.|Me desperté en el calabozo junto a ___.|En la cárcel se paga con ___.|Mi madre entró sin llamar y vio ___.|El testigo solo recordaba ___.|La escena del crimen olía a ___.|Mi propósito de Año Nuevo: dejar ___.|En el juicio final me preguntarán por ___.|Nada une más a la familia que ___.|El portero no me dejó entrar con ___.|Mi lápida dirá: murió por ___.|El vecino del quinto trafica con ___.|Lo que de verdad pasa en la sauna: ___.|La suegra brindó por ___.|Anoche soñé que me perseguía ___.|El crucero temático trata sobre ___.|La grúa se llevó el coche con ___ dentro.|Me hice viral por ___.|El ritual satánico falló por ___.|Cambiaría ___ por ___ sin pensarlo.|Primero fue ___, luego llegó ___.|Mi CV destaca ___ y ___.|La orgía fracasó entre ___ y ___.|El sicario cobra en ___ y ___.|Para Nochevieja: ___ y ___.|Entre ___ y ___ elijo el calabozo.|Mi trauma empezó con ___ y siguió con ___.|La receta lleva ___ y una pizca de ___.|En el maletero caben ___ y ___.`.split(/[|\n]/);
 
+const EMOJIS=['😂', '🤣', '😍', '🥰', '😊', '😎', '😭', '😘', '🤔', '😅', '😈', '🤪', '🐶', '🐱', '🦊', '🐻', '🐼', '🦁', '🐵', '🦄'];
 const $=s=>document.querySelector(s), box=$('#game');
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const rnd=n=>{const u=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(u);while(u[0]>=lim);return u[0]%n};
@@ -140,55 +159,78 @@ function party(){
 }
 
 /* ---------- Lógica del anfitrión ---------- */
-const newGame=()=>({players:[],deck:range(A.length),disc:[],qd:range(Q.length),q:null,master:null,phase:'idle',subs:[],win:null,sug:null,round:0});
-const fill=p=>{while(p.hand.length<5&&S.deck.length)p.hand.push(S.deck.pop())};
+const newGame=()=>({order:[],last:null,ready:false,done:false,players:[],deck:range(A.length),disc:[],qd:range(Q.length),q:null,master:null,phase:'lobby',subs:[],win:null,round:0});
+const fill=p=>{while(p.hand.length<10&&S.deck.length)p.hand.push(S.deck.pop())};
 function viewFor(p){
-  const m=S.master===p.id;
-  return{me:p.id,hand:m?[]:p.hand,master:S.master,sug:S.sug,q:S.q,phase:S.phase,round:S.round,win:S.win,
-    players:S.players.map(({id,name,pts,on})=>({id,name,pts,on,sent:S.subs.some(s=>s.pid===id)})),
-    subs:m&&S.phase==='play'?S.subs.map(s=>s.cards):[],
-    empty:!S.deck.length&&S.players.some(x=>x.hand.length<5&&!S.subs.some(s=>s.pid===x.id))};
+  const m=S.master===p.id,play=S.phase==='play';
+  return{me:p.id,hand:p.hand,master:S.master,q:S.q,phase:S.phase,round:S.round,win:S.win,ready:S.ready,done:S.done,
+    sent:S.subs.some(s=>s.pid===p.id),got:S.subs.length,
+    players:S.players.map(({id,name,emoji,pts,on})=>({id,name,emoji,pts,on})),
+    subs:m&&play&&S.ready&&S.done?S.subs.map(s=>s.cards):[],
+    empty:!S.deck.length&&S.players.some(x=>x.hand.length<10&&!S.subs.some(s=>s.pid===x.id))};
 }
 function sync(){
-  LS.set('hdpS',{room:me.room,S});
+  LS.set('hdpS2',{room:me.room,S});
   for(const p of S.players){
     const v=viewFor(p);
     if(p.token===me.token)show(v);
     else{const c=conns.get(p.token);if(c?.open)c.send({t:'view',v})}
   }
 }
+// Las respuestas solo se revelan (mezcladas) cuando han enviado todos los conectados
+function check(){
+  if(S.phase!=='play'||S.ready||!S.subs.length)return;
+  if(S.players.filter(p=>p.on&&p.id!==S.master).every(p=>S.subs.some(s=>s.pid===p.id))){shuffle(S.subs);S.ready=true}
+}
+// Primera vuelta al azar; después se repite ese mismo orden
+function newRound(){
+  const pend=S.players.filter(p=>p.on&&!S.order.includes(p.id));
+  let id;
+  if(pend.length){id=pend[rnd(pend.length)].id;S.order.push(id)}
+  else{
+    const i=S.order.indexOf(S.last),o=[...S.order.slice(i+1),...S.order.slice(0,i+1)];
+    id=o.find(x=>S.players.find(p=>p.id===x)?.on)||o[0];
+  }
+  S.master=S.last=id;
+  if(!S.qd.length)S.qd=range(Q.length);
+  const t=Q[S.qd.pop()];S.q={t,n:t.split('___').length-1};
+  S.subs=[];S.win=null;S.ready=S.done=false;S.phase='play';S.round++;
+}
 function act(token,m){
   let p=S.players.find(x=>x.token===token);
   if(m.t==='join'){
-    if(!p){p={token,id:uid(),name:String(m.name).slice(0,16),pts:0,hand:[],on:true};S.players.push(p);fill(p)}
+    if(!p){p={token,id:uid(),pts:0,hand:[],on:true};S.players.push(p);fill(p)}
+    p.name=String(m.name).slice(0,16);p.emoji=EMOJIS.includes(m.emoji)?m.emoji:'😎';
     p.on=true;return sync();
   }
   if(!p)return;
-  const master=S.master===p.id, host=token===me.token;
-  if(m.t==='master'&&S.phase==='idle'){S.master=p.id;if(!S.qd.length)S.qd=range(Q.length);const t=Q[S.qd.pop()];S.q={t,n:t.split('___').length-1};S.phase='play';S.round++}
-  else if(m.t==='pick'&&S.phase==='play'&&!master&&!S.subs.some(s=>s.pid===p.id)){
+  const master=S.master===p.id, host=token===me.token, play=S.phase==='play';
+  const masterOff=!S.players.find(x=>x.id===S.master)?.on;
+  if(m.t==='start'&&host&&S.phase==='lobby'&&S.players.filter(x=>x.on).length>1)newRound();
+  else if(m.t==='pick'&&play&&!master&&!S.ready&&!S.subs.some(s=>s.pid===p.id)){
     const ids=[...new Set(m.ids)];
     if(ids.length!==S.q.n||!ids.every(i=>p.hand.includes(i)))return;
     p.hand=p.hand.filter(i=>!ids.includes(i));
-    S.subs.splice(rnd(S.subs.length+1),0,{pid:p.id,cards:ids});
+    S.subs.push({pid:p.id,cards:ids});check();
   }
-  else if(m.t==='choose'&&master&&S.phase==='play'&&m.round===S.round&&S.subs[m.i]){
-    const s=S.subs[m.i],w=S.players.find(x=>x.id===s.pid);w.pts++;S.win={name:w.name,cards:s.cards};S.phase='win';
+  else if(m.t==='discard'&&play&&master&&!S.done){
+    const ids=[...new Set(m.ids)].filter(i=>p.hand.includes(i)).slice(0,5);
+    p.hand=p.hand.filter(i=>!ids.includes(i));fill(p);S.disc.push(...ids);S.done=true;
   }
-  else if(m.t==='next'&&(master||host)&&S.phase!=='idle'){
+  else if(m.t==='choose'&&master&&play&&S.ready&&S.done&&m.round===S.round&&S.subs[m.i]){
+    const s=S.subs[m.i],w=S.players.find(x=>x.id===s.pid);w.pts++;S.win={name:w.name,emoji:w.emoji,cards:s.cards};S.phase='win';
+  }
+  else if(m.t==='next'&&S.phase!=='lobby'&&((master&&S.phase==='win')||(host&&masterOff))){
     // Ronda anulada: se devuelven las cartas. Ronda resuelta: van al descarte.
     for(const s of S.subs){if(S.phase==='win')S.disc.push(...s.cards);else S.players.find(x=>x.id===s.pid).hand.push(...s.cards)}
-    const i=S.players.findIndex(x=>x.id===S.master);
-    const order=[...S.players.slice(i+1),...S.players.slice(0,i+1)];
-    S.sug=(order.find(x=>x.on)||order[0]).id;
-    S.subs=[];S.win=S.q=S.master=null;S.phase='idle';S.players.forEach(fill);
+    S.players.forEach(fill);newRound();
   }
   else if(m.t==='shuffle'&&host){S.deck=shuffle([...S.deck,...S.disc]);S.disc=[];S.players.filter(x=>!S.subs.some(s=>s.pid===x.id)).forEach(fill)}
   else if(m.t==='reset'&&host){const ps=S.players;S=newGame();S.players=ps;ps.forEach(x=>{x.pts=0;x.hand=[];fill(x)})}
   else return;
   sync();
 }
-function setOn(token,on){const p=S.players.find(x=>x.token===token);if(p&&p.on!==on){p.on=on;sync()}}
+function setOn(token,on){const p=S.players.find(x=>x.token===token);if(p&&p.on!==on){p.on=on;if(!on)check();sync()}}
 
 /* ---------- Conexión ---------- */
 const pid=()=>'hdpllega-'+me.room;
@@ -198,10 +240,10 @@ function start(){
   isHost()?host():guest();
 }
 function host(){
-  const saved=LS.get('hdpS');S=saved?.room===me.room?saved.S:newGame();
+  const saved=LS.get('hdpS2');S=saved?.room===me.room?saved.S:newGame();
   S.players.forEach(p=>p.on=p.token===me.token);
   peer=new Peer(pid());
-  peer.on('open',()=>{status('');act(me.token,{t:'join',name:me.name})});
+  peer.on('open',()=>{status('');act(me.token,{t:'join',name:me.name,emoji:me.emoji})});
   peer.on('connection',c=>{
     let tk;
     c.on('data',m=>{
@@ -226,7 +268,7 @@ function guest(){
     if(peer.disconnected){peer.reconnect();return}
     if(!peer.open)return;
     const c=conn=peer.connect(pid(),{reliable:true});
-    c.on('open',()=>c.send({t:'join',token:me.token,name:me.name}));
+    c.on('open',()=>c.send({t:'join',token:me.token,name:me.name,emoji:me.emoji}));
     c.on('data',m=>{lastMsg=Date.now();status('');if(m.t==='view')show(m.v)});
   };
   peer=new Peer();
@@ -240,52 +282,65 @@ function guest(){
 const send=m=>isHost()?act(me.token,m):conn?.open?conn.send(m):status('Sin conexión, espera a reconectar.');
 
 /* ---------- Interfaz ---------- */
+function countdown(){
+  const el=$('#cd'),s=el.querySelector('span');let n=3;el.hidden=false;
+  (function step(){
+    s.textContent=n;tone(n?880:1320,n?.15:.5,0,'square',.1);
+    setTimeout(()=>{if(n--)step();else el.hidden=true},1000);
+  })();
+}
 function show(v){
   if(V){
-    if(v.phase==='win'&&V.phase!=='win')party();
+    if(v.round>V.round&&V.phase!=='lobby')countdown();
+    else if(v.phase==='win'&&V.phase!=='win')party();
     else if(String(v.hand)!==String(V.hand))tone(300,.12);
   }
-  if(!V||V.round!==v.round||v.phase!=='play')sel=[];
+  if(!V||V.round!==v.round||V.phase!==v.phase||V.done!==v.done)sel=[];
   lastHand=V?V.hand:[];V=v;render();
 }
 const btn=(a,t,c='',dis=false)=>`<button data-a="${a}" class="${c}" ${dis?'disabled':''}>${t}</button>`;
 const cards=ids=>ids.map((i,n)=>`<div class="card">${esc(A[i])}${ids.length>1?`<b>${n+1}</b>`:''}</div>`).join('');
 function render(){
   const v=V,m=v.master===v.me,ps=v.players,mine=ps.find(p=>p.id===v.me),mp=ps.find(p=>p.id===v.master);
-  let h=`<div class="hud"><span>Sala ${esc(me.room)}</span><span>Ronda ${v.round}</span><span>⭐ ${mine.pts}</span></div>`;
+  const who=p=>`<span class="em ${p.on?'':'off'}">${esc(p.emoji||'😎')}</span>${esc(p.name)}`;
+  let h=`<div class="hud"><span>Sala ${esc(me.room)}</span>${v.round?`<span>Ronda ${v.round}</span><span>⭐ ${mine.pts}</span>`:''}</div>`;
   if(isHost())h+=btn('wa','Compartir por WhatsApp');
-  if(v.phase==='idle'){
-    const s=ps.find(p=>p.id===v.sug);
-    h+=`<p>${s?'Le toca ser Máster a '+esc(s.name):'¿Quién empieza de Máster?'}</p>`+btn('master','SER MASTER',v.sug===v.me?'sug':'pri');
-  }else{
-    h+=`<h2>${m?'MASTER':'Máster: '+esc(mp?.name)}</h2><div class="card q"><span class="pill">${v.q.n>1?'Elige 2 cartas':'Elige 1 carta'}</span>${esc(v.q.t)}</div>`;
+  if(v.phase==='lobby'){
+    const n=ps.filter(p=>p.on).length;
+    h+=`<h2>Sala de espera</h2><table>${ps.map(p=>`<tr><td>${who(p)}</td></tr>`).join('')}</table>`;
+    h+=isHost()?btn('start','INICIAR PARTIDA','pri',n<2)+(n<2?'<p>Falta al menos un jugador más.</p>':''):'<p>Esperando a que empiece la partida…</p>';
+    box.innerHTML=h;return;
   }
+  h+=`<h2>${m?'Eres el Máster':'Máster: '+who(mp)}</h2><div class="card q"><span class="pill">${v.q.n>1?'Elige 2 cartas':'Elige 1 carta'}</span>${esc(v.q.t)}</div>`;
+  const total=Math.max(v.got,ps.filter(p=>p.on&&p.id!==v.master).length);
+  let can=false;
   if(v.phase==='play'){
     if(m){
-      h+=`<p>Jugadas recibidas: ${v.subs.length} de ${ps.filter(p=>p.on&&p.id!==v.me).length}</p>`;
-      h+=v.subs.map((s,i)=>`<div class="play ${sel[0]===i?'on':''}" data-s="${i}">${cards(s)}</div>`).join('');
-      h+=btn('choose','ELEGIR GANADORA','pri',!sel.length)+btn('next','RONDA TERMINADA');
-    }else if(mine.sent)h+='<p>Jugada enviada. Decide el Máster…</p>';
+      h+=`<p>Jugadas recibidas: ${v.got} de ${total}</p>`;
+      if(!v.done){can=true;h+=`<p>Descarta hasta 5 cartas (${sel.length}/5)</p>`+btn('discard','DESCARTE FINALIZADO','pri')}
+      else if(v.ready)h+=v.subs.map((s,i)=>`<div class="play ${sel[0]===i?'on':''}" data-s="${i}">${cards(s)}</div>`).join('')+btn('choose','ELEGIR GANADORA','pri',!sel.length);
+      else h+='<p>Las respuestas aparecerán cuando envíen todos.</p>';
+    }else if(v.sent)h+=`<p>${v.ready?'Decide el Máster…':'Jugada enviada. Esperando al resto…'}</p>`;
+    else can=!v.ready;
+    if(isHost()&&!mp.on)h+=btn('next','Anular ronda');
+  }else{
+    h+=`<h2>Gana ${esc(v.win.emoji||'')} ${esc(v.win.name)}</h2>${cards(v.win.cards).replaceAll('class="card"','class="card win"')}`;
+    if(m)h+=btn('next','SIGUIENTE RONDA','pri');
+    else if(isHost()&&!mp.on)h+=btn('next','Saltar al Máster ausente','pri');
   }
-  if(v.phase==='win'){
-    h+=`<h2>Gana ${esc(v.win.name)}</h2>${cards(v.win.cards).replaceAll('class="card"','class="card win"')}`;
-    if(m||isHost())h+=btn('next','SIGUIENTE RONDA','pri');
-  }
-  if(v.phase!=='win'&&isHost()&&!m&&v.phase==='play')h+=btn('next','Anular ronda');
   if(v.empty)h+=`<p style="color:var(--am)">NO QUEDAN CARTAS</p>`+(isHost()?btn('shuffle','BARAJAR Y REPARTIR','pri'):'');
-  if(!m){
-    const can=v.phase==='play'&&!mine.sent;
-    h+=v.hand.map(i=>{const n=sel.indexOf(i);return`<button class="card ${n>-1?'sel':''} ${lastHand.includes(i)?'':'new'}" ${can?`data-c="${i}"`:''}>${esc(A[i])}${n>-1&&v.q?.n>1?`<b>${n+1}</b>`:''}</button>`}).join('');
-    if(can)h+=btn('pick','ENVIAR','pri',sel.length!==v.q.n);
+  if(!m||(v.phase==='play'&&!v.done)){
+    h+='<div class="hand">'+v.hand.map(i=>{const n=sel.indexOf(i);return`<button class="card ${n>-1?'sel':''} ${lastHand.includes(i)?'':'new'}" ${can?`data-c="${i}"`:''}>${esc(A[i])}${n>-1&&!m&&v.q.n>1?`<b>${n+1}</b>`:''}</button>`}).join('')+'</div>';
+    if(can&&!m)h+=btn('pick','ENVIAR','pri',sel.length!==v.q.n);
   }
-  h+='<table>'+[...ps].sort((a,b)=>b.pts-a.pts).map(p=>`<tr><td>${p.on?'🟢':'⚪'} ${esc(p.name)}${p.sent&&v.phase==='play'?' ✔':''}</td><td>${p.pts}</td></tr>`).join('')+'</table>';
+  h+='<table>'+[...ps].sort((a,b)=>b.pts-a.pts).map(p=>`<tr><td>${who(p)}</td><td>${p.pts}</td></tr>`).join('')+'</table>';
   box.innerHTML=h;lastHand=v.hand;
 }
 box.onclick=e=>{
   const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]'),a=e.target.closest('[data-a]')?.dataset.a;
   if(c){
     const i=+c.dataset.c;
-    if(sel.includes(i))sel=sel.filter(x=>x!==i);else{sel.push(i);if(sel.length>V.q.n)sel.shift()}
+    if(sel.includes(i))sel=sel.filter(x=>x!==i);else{sel.push(i);if(sel.length>(V.master===V.me?5:V.q.n))sel.shift()}
     tone(660,.06);render();
   }else if(s){sel=[+s.dataset.s];tone(660,.06);render()}
   else if(a==='wa'){
@@ -294,6 +349,7 @@ box.onclick=e=>{
   }else if(a==='pick'){
     const ids=[...sel];box.querySelectorAll('.sel').forEach(el=>el.classList.add('out'));tone(200,.2);
     e.target.disabled=true;setTimeout(()=>send({t:'pick',ids}),250);
+  }else if(a==='discard'){send({t:'discard',ids:[...sel]})
   }else if(a==='choose'){send({t:'choose',i:sel[0],round:V.round});sel=[]}
   else if(a)send({t:a});
 };
@@ -307,7 +363,7 @@ $('#bEnter').onclick=()=>{
   if(!name)return status('Escribe tu nombre.');
   const room=code||Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rnd(31)]).join('');
   const same=me?.room===room;
-  me={name,room,token:same?me.token:uid(),role:same?me.role:code?'guest':'host'};
+  me={name,emoji:$('#em').value,room,token:same?me.token:uid(),role:same?me.role:code?'guest':'host'};
   LS.set('hdp',me);start();
 };
 $('#bHome').onclick=()=>view('home');
@@ -322,7 +378,7 @@ addEventListener('pointerdown',()=>{ac??=new (window.AudioContext||window.webkit
 /* ---------- Arranque y reconexión ---------- */
 const link=new URLSearchParams(location.search).get('sala')?.toUpperCase();
 if(link)$('#code').value=link;
-if(me){$('#nm').value=me.name;if(!link||link===me.room){$('#code').value=me.room;view('game');start()}}
+if(me){$('#nm').value=me.name;$('#em').value=me.emoji||'😎';if(!link||link===me.room){$('#code').value=me.room;view('game');start()}}
 if(link&&(!me||me.room!==link))view('join');
 })();
 </script>
