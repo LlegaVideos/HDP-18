@@ -3,35 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HDP +18 Versión Llega</title>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&display=swap" rel="stylesheet">
+<title>HDP Versión Llega</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121414;--card:#f2efe6;--ink:#161616;--tx:#eeebe2;--g:#22c55e;--am:#f59e0b}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/6px 6px;color:var(--tx);font:20px 'Patrick Hand',cursive}
-main{max-width:620px;margin:auto;padding:64px 14px 30px;text-align:center}
-h1,h2,.mk{font-family:'Permanent Marker',cursive;font-weight:400}
-h1{font-size:clamp(44px,14vw,84px);line-height:1;transform:rotate(-3deg);margin:12vh 0 40px}
-button,input{font:600 16px system-ui,sans-serif;padding:12px 18px;border-radius:8px;border:2px solid var(--tx);background:none;color:var(--tx);margin:5px;max-width:100%}
-button{cursor:pointer;transition:.2s}
-button:disabled{opacity:.35}
-.pri{background:var(--g);border-color:var(--g);color:#06210f}
-.sug{border-color:var(--am);box-shadow:0 0 14px var(--am)}
-.card{display:block;width:100%;text-align:left;position:relative;background:var(--card);color:var(--ink);font:21px 'Patrick Hand',cursive;border:4px solid var(--card);padding:14px 40px 14px 14px;margin:8px 0;border-radius:10px;transition:.25s}
-.q{background:#000;color:#fff;border:2px solid #fff;font:24px 'Permanent Marker',cursive}
-.sel{border-color:var(--g);transform:translateY(-6px);box-shadow:0 8px 0 #22c55e55}
-.card b{position:absolute;right:12px;top:10px;color:#15803d}
-.new{animation:deal .45s both}
-.out{transform:translateY(-60vh) rotate(8deg);opacity:0}
+:root{--g:#22c55e;--am:#ffc233;--pk:#d6409f;--pk2:#96236f;--ink:#2b1648}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:#fff;font:800 18px Nunito,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#7b3fe4,#43188a 45%,#1d0a45) fixed}
+main{max-width:480px;margin:auto;padding:72px 16px 36px;text-align:center}
+h1,h2,.mk{font-family:Fredoka,system-ui,sans-serif;font-weight:700}
+h1{font-size:clamp(34px,11vw,54px);line-height:1;margin:20px 0 32px;text-shadow:0 4px 0 #ff3fa4,0 8px 24px #0006}
+h2{margin:18px 0 8px;text-shadow:0 3px 0 #0004}
+button,input{font:800 16px Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:14px 20px;margin:6px 4px;max-width:100%}
+button{cursor:pointer;color:#fff;background:#6d35c9;box-shadow:0 5px 0 #43188a;transition:transform .15s,opacity .25s,background .2s}
+button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #43188a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+button:disabled{opacity:.45}
+input{width:100%;text-align:center;background:#fff;color:var(--ink);box-shadow:inset 0 3px 0 #0002}
+.pri{background:linear-gradient(#34d8ff,#1786d9);box-shadow:0 5px 0 #0d5a96;font-size:19px}
+#bGo,#bEnter,.pri[data-a]{width:100%}
+.sug{background:var(--am);color:var(--ink);box-shadow:0 5px 0 #b98200,0 0 24px var(--am)}
+.card{display:block;width:100%;margin:12px 0;padding:16px 48px;position:relative;text-align:center;line-height:1.3;font:800 18px Nunito,system-ui,sans-serif;color:#fff;background:linear-gradient(#e655b4,var(--pk));border:3px solid #ff9bda;border-radius:16px;box-shadow:0 5px 0 var(--pk2)}
+.card.q{background:#fff;color:var(--ink);border:0;font:600 24px Fredoka,system-ui,sans-serif;padding:34px 20px 24px;margin-top:28px;box-shadow:0 7px 0 #c9b5ee,0 16px 30px #0005}
+.pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#8b4be8;color:#fff;font:800 14px Nunito,sans-serif;padding:6px 18px;border-radius:99px;border:3px solid #fff}
+.card.sel,.card.win{background:linear-gradient(#3ee07a,#18a84c);border-color:#b6ffd0;box-shadow:0 5px 0 #0c7032}
+.card b{position:absolute;right:12px;top:50%;margin-top:-14px;width:28px;height:28px;line-height:28px;border-radius:50%;background:#fff;color:var(--ink)}
+.new{animation:deal .45s backwards}
+.card.out{transform:translateY(-60vh) rotate(8deg);opacity:0}
 @keyframes deal{from{transform:translateY(60px) rotate(-6deg);opacity:0}}
-#bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;background:#121414ee;z-index:2}
-#bar button{padding:8px 10px;margin:6px}
+.play{padding:2px 10px;margin:14px 0;border-radius:20px;border:3px dashed #ffffff40;cursor:pointer}
+.play.on{border:3px solid var(--g);background:#22c55e30}
+.hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hud span{background:#0004;border-radius:99px;padding:6px 14px;font-size:15px}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:4px 10px;background:#1d0a45e6;z-index:2}
+#bar button{padding:8px 14px;font-size:14px}
 #st{color:var(--am);min-height:24px}
-table{width:100%;border-collapse:collapse;margin:14px 0}
-td{padding:6px;border-bottom:1px dashed #555;text-align:left}
-td+td{text-align:right}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:22px}
+td{padding:12px 16px;background:#ffffff1f;text-align:left}
+td:first-child{border-radius:14px 0 0 14px}
+td+td{text-align:right;border-radius:0 14px 14px 0;color:var(--am);font-size:22px}
+tr:first-child td{background:#ffc23340}
+.fan{display:flex;justify-content:center;margin-top:18px}
+.fan i{width:76px;height:104px;margin:0 -9px;border-radius:14px;border:4px solid #fff;font:700 46px/96px Fredoka,sans-serif;font-style:normal;background:var(--pk);box-shadow:0 10px 20px #0006;transform:rotate(-14deg) translateY(10px)}
+.fan i:nth-child(2){background:#1786d9;transform:none;z-index:1}
+.fan i:nth-child(3){background:#18a84c;transform:rotate(14deg) translateY(10px)}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
-dialog{background:#1c1f1f;color:var(--tx);border:2px solid var(--tx);border-radius:12px;max-width:min(92vw,480px)}
+dialog{background:#fff;color:var(--ink);border:0;border-radius:22px;max-width:min(92vw,440px);padding:22px}
+dialog::backdrop{background:#12052ccc}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -41,7 +58,8 @@ dialog{background:#1c1f1f;color:var(--tx);border:2px solid var(--tx);border-radi
 <main>
 <div id="st" role="status"></div>
 <section id="home">
-<h1>HDP +18<br>VERSIÓN LLEGA</h1>
+<div class="fan" aria-hidden="true"><i>H</i><i>D</i><i>P</i></div>
+<h1>HDP<br>VERSIÓN LLEGA</h1>
 <button id="bGo" class="pri">COMIENZA EL JUEGO</button>
 <div style="margin-top:18vh"><button id="bHow">CÓMO SE JUEGA</button><button id="bReset">RESET</button></div>
 </section>
@@ -234,23 +252,23 @@ const btn=(a,t,c='',dis=false)=>`<button data-a="${a}" class="${c}" ${dis?'disab
 const cards=ids=>ids.map((i,n)=>`<div class="card">${esc(A[i])}${ids.length>1?`<b>${n+1}</b>`:''}</div>`).join('');
 function render(){
   const v=V,m=v.master===v.me,ps=v.players,mine=ps.find(p=>p.id===v.me),mp=ps.find(p=>p.id===v.master);
-  let h=`<div>Sala <span class="mk">${esc(me.room)}</span></div>`;
+  let h=`<div class="hud"><span>Sala ${esc(me.room)}</span><span>Ronda ${v.round}</span><span>⭐ ${mine.pts}</span></div>`;
   if(isHost())h+=btn('wa','Compartir por WhatsApp');
   if(v.phase==='idle'){
     const s=ps.find(p=>p.id===v.sug);
     h+=`<p>${s?'Le toca ser Máster a '+esc(s.name):'¿Quién empieza de Máster?'}</p>`+btn('master','SER MASTER',v.sug===v.me?'sug':'pri');
   }else{
-    h+=`<h2>${m?'MASTER':'Máster: '+esc(mp?.name)}</h2><div class="card q">${esc(v.q.t)}</div>`;
+    h+=`<h2>${m?'MASTER':'Máster: '+esc(mp?.name)}</h2><div class="card q"><span class="pill">${v.q.n>1?'Elige 2 cartas':'Elige 1 carta'}</span>${esc(v.q.t)}</div>`;
   }
   if(v.phase==='play'){
     if(m){
       h+=`<p>Jugadas recibidas: ${v.subs.length} de ${ps.filter(p=>p.on&&p.id!==v.me).length}</p>`;
-      h+=v.subs.map((s,i)=>`<div style="border:2px ${sel[0]===i?'solid var(--g)':'dashed #555'};border-radius:12px;padding:4px;margin:10px 0" data-s="${i}">${cards(s)}</div>`).join('');
+      h+=v.subs.map((s,i)=>`<div class="play ${sel[0]===i?'on':''}" data-s="${i}">${cards(s)}</div>`).join('');
       h+=btn('choose','ELEGIR GANADORA','pri',!sel.length)+btn('next','RONDA TERMINADA');
     }else if(mine.sent)h+='<p>Jugada enviada. Decide el Máster…</p>';
   }
   if(v.phase==='win'){
-    h+=`<h2>Gana ${esc(v.win.name)}</h2>${cards(v.win.cards)}`;
+    h+=`<h2>Gana ${esc(v.win.name)}</h2>${cards(v.win.cards).replaceAll('class="card"','class="card win"')}`;
     if(m||isHost())h+=btn('next','SIGUIENTE RONDA','pri');
   }
   if(v.phase!=='win'&&isHost()&&!m&&v.phase==='play')h+=btn('next','Anular ronda');
