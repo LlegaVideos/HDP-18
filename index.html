@@ -94,7 +94,7 @@ body.counting main{filter:blur(7px)}
 <dialog id="how">
 <h2>Cómo se juega</h2>
 <p>Cualquiera puede crear su propia sala y ser el anfitrión, aunque antes haya entrado como invitado.</p>
-<p>Cada jugador tiene 10 cartas. El anfitrión inicia la partida y el Máster se asigna solo.</p>
+<p>Cada jugador tiene 6 cartas. El anfitrión inicia la partida y el Máster se asigna solo.</p>
 <p>Los demás envían 1 o 2 cartas. Cuando han enviado todos, el Máster puede descartar hasta 5 de sus cartas, pulsa Descarte finalizado y elige la mejor sin saber de quién es. El autor gana 1 punto.</p>
 <p>No hay final: se juega hasta que os canséis.</p>
 <form method="dialog"><button>Entendido</button></form>
@@ -142,7 +142,7 @@ function party(){
 }
 
 const newGame=()=>({order:[],last:null,ready:false,done:false,players:[],deck:range(DECK.a.length),disc:[],qd:range(DECK.q.length),q:null,master:null,phase:'lobby',subs:[],win:null,round:0});
-const fill=p=>{while(p.hand.length<10&&S.deck.length)p.hand.push(S.deck.pop())};
+const fill=p=>{while(p.hand.length<6&&S.deck.length)p.hand.push(S.deck.pop())};
 // Nueva partida con los mismos jugadores
 function restart(){
   const ps=S.players;S=newGame();S.players=ps;
@@ -154,7 +154,7 @@ function viewFor(p){
     sent:S.subs.some(s=>s.pid===p.id),got:S.subs.length,
     players:S.players.map(({id,name,emoji,pts,on})=>({id,name,emoji,pts,on})),
     subs:m&&play&&S.ready&&S.done?S.subs.map(s=>s.cards):[],
-    empty:!S.deck.length&&S.players.some(x=>x.hand.length<10&&!S.subs.some(s=>s.pid===x.id))};
+    empty:!S.deck.length&&S.players.some(x=>x.hand.length<6&&!S.subs.some(s=>s.pid===x.id))};
 }
 function sync(){
   LS.set('hdpS4',{room:me.room,S});
